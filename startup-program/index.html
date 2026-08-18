@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orunbase Startup Program — six months on Scale, covered</title>
+<meta name="description" content="Six months on our Scale tier, fully covered — for a small number of startups we accept each quarter. Golden paths, guardrails and full product context for your agents from day one.">
+<meta property="og:title" content="Orunbase Startup Program">
+<meta property="og:description" content="Six months on our Scale tier, fully covered — for a small number of startups we accept each quarter.">
+<meta property="og:url" content="https://orunbase.com/startup-program">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://orunbase.com/startup-program">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M5.06 31.58 A20.4 20.4 0 1 1 42.94 31.58 Z' fill='%23faf9f5'/%3E%3Cpath d='M10.43 39.23 A20.4 20.4 0 0 0 37.57 39.23 Z' fill='%23B8862F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,400..800&family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<script>
+/* This page never redirects — someone reading the programme is reading the
+   programme, signed in or not. But the apex DOES redirect a signed-in reader
+   (see ../index.html), so the plain "/" links out of here would bounce to the
+   console. Pin them to the marketing site's own escape hatch instead. The
+   `/#section` links already carry a fragment, which the apex honours. */
+(function () {
+  try {
+    if (!/(?:^|;\s*)orun\.signedin=1(?:\s*;|\s*$)/.test(document.cookie)) return;
+    document.addEventListener('DOMContentLoaded', function () {
+      var home = document.querySelectorAll('a[href="/"]');
+      for (var i = 0; i < home.length; i++) home[i].setAttribute('href', '/?stay=1');
+    });
+  } catch (e) { /* unreadable cookie: treat as signed out */ }
+})();
+</script>
+<style>
+  /* Same ink ground as the landing page — the two are one surface and must
+     not drift. See ../index.html. The accent pair here is the hex form: this
+     page has no accent picker, so `--ac` / `--acdark` are fixed rather than
+     derived in oklch the way the landing's are. */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #141414; color: #faf9f5; font-family: 'Schibsted Grotesk', sans-serif; -webkit-font-smoothing: antialiased; --ac: #cfa83a; --acdark: #dcbb6b; }
+  a { color: #dcbb6b; text-decoration: none; }
+  a:hover { color: #ecd39a; }
+  ::selection { background: #4a3a1c; }
+  input, select, textarea { font-family: 'Schibsted Grotesk', sans-serif; font-size: 14.5px; color: #faf9f5; background: #1b1a18; border: 1px solid #332f28; border-radius: 9px; padding: 11px 13px; outline: none; width: 100%; box-sizing: border-box; }
+  input::placeholder, textarea::placeholder { color: #7d776c; }
+  input:focus, select:focus, textarea:focus { border-color: oklch(0.6 0.1 60); }
+  label { font-size: 12.5px; font-weight: 600; color: #ded8ca; }
+  button { font-family: 'Schibsted Grotesk', sans-serif; cursor: pointer; }
+
+  .hv-pill:hover { background: #ffffff; color: #171717; }
+  .hv-row:hover { background: #201f1c; }
+  .hv-continue:hover { border-color: var(--acdark); color: #faf9f5; }
+
+  /* ── The phone menu ───────────────────────────────────────────────────
+     Same <details> menu as the landing page and /baselines — one pattern
+     across the surface. Without it the nav below 860px was a wordmark and an
+     Apply pill, with no route back to Context, Platform or the FAQ. */
+  .m-nav > summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -6px; border-radius: 10px; cursor: pointer; color: #faf9f5; }
+  .m-nav > summary::-webkit-details-marker { display: none; }
+  .m-nav > summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .m-nav[open] > summary { background: #201f1c; }
+  .m-nav .i-close, .m-nav[open] .i-open { display: none; }
+  .m-nav[open] .i-close { display: block; }
+  .m-nav-panel {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
+    background: #141414; border-top: 1px solid #292722;
+    box-shadow: 0 24px 40px -28px rgba(0,0,0,0.9);
+    padding: 4px 20px 16px; display: flex; flex-direction: column;
+    max-height: calc(100dvh - 64px); overflow-y: auto;
+  }
+  .m-nav-panel a { color: #ded8ca; font-size: 16px; font-weight: 500; padding: 15px 0; border-bottom: 1px solid #292722; }
+  .m-nav-panel a:last-child { border-bottom: none; }
+
+  @media (min-width: 861px) {
+    .m-nav { display: none; }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none !important; }
+    .tier-grid { grid-template-columns: 1fr !important; }
+    .tier-grid > div { border-right: none !important; }
+    .field-grid { grid-template-columns: 1fr !important; }
+    .field-grid > div { grid-column: auto !important; }
+    .faq-row { grid-template-columns: 1fr !important; gap: 10px !important; }
+    h1 { font-size: 42px !important; }
+  }
+
+  /* ── The phone view ───────────────────────────────────────────────────
+     The application form is the page, so this block is mostly about it: the
+     40px desk gutters inside the card come down to 20px, and every control
+     is set at 16px because iOS zooms the viewport on focusing anything
+     smaller — which on this form meant the page jumping sideways at the
+     first tap into a field.
+
+     A media block rather than the base cascade because the page carries its
+     look inline, and inline styles outrank selectors. Same reasoning as the
+     landing page; see ../index.html. */
+  @media (max-width: 720px) {
+    .pad { padding-left: 20px !important; padding-right: 20px !important; }
+    header.pad { padding-top: 44px !important; padding-bottom: 32px !important; }
+    #faq .pad { padding-top: 56px !important; padding-bottom: 56px !important; }
+    #apply.pad { padding-top: 32px !important; padding-bottom: 56px !important; }
+    .nav { padding: 10px 20px !important; }
+    h1 { font-size: clamp(31px, 8.8vw, 40px) !important; }
+    .h2-md { font-size: clamp(25px, 6.4vw, 32px) !important; }
+    .lede { font-size: 18px !important; }
+
+    /* No 16px-or-larger control, no zoom-on-focus. */
+    input, select, textarea { font-size: 16px !important; }
+
+    /* Stacked, the cells lose the vertical rule that separated them. */
+    .tier-cell { padding: 20px !important; }
+    .tier-grid > .tier-cell + .tier-cell { border-top: 1px solid #2c2a25; }
+    .tier-cell a { display: inline-block; padding: 8px 0; }
+    .f-head { padding: 22px 20px 18px !important; }
+    .f-row { padding: 18px 20px !important; gap: 14px !important; }
+    .f-body { padding: 2px 20px 24px !important; }
+    .f-foot { padding: 20px 20px 26px !important; }
+    .f-done { padding: 26px 22px !important; }
+    .f-continue { width: 100% !important; }
+    .f-submit { width: 100% !important; }
+    .faq-row { padding: 18px 0 !important; }
+    footer a { padding: 6px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div style="position: sticky; top: 0; z-index: 50; background: #141414; box-shadow: 0 1px 0 rgba(0,0,0,0.5)">
+<nav class="nav" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1160px; margin: 0 auto; padding: 22px 32px">
+  <a href="/" style="display: flex; align-items: center; gap: 10px; color: #faf9f5; padding: 6px 0" aria-label="Orunbase home">
+    <svg width="27" height="27" viewBox="0 0 48 48" aria-hidden="true" style="display:block"><path d="M15.06 30 A9.8 9.8 0 1 1 32.94 30 Z" fill="#faf9f5"></path><path d="M16.7 32.8 A9.8 9.8 0 0 0 31.3 32.8 Z" fill="#B8862F"></path></svg>
+    <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">orunbase</span>
+  </a>
+  <div class="nav-links" style="display: flex; align-items: center; gap: 26px; font-size: 14.5px; font-weight: 500">
+    <a href="/#context" style="color: #ded8ca">Context</a>
+    <a href="/#platform" style="color: #ded8ca">Platform</a>
+    <a href="/#stories" style="color: #ded8ca">Customers</a>
+    <a href="#faq" style="color: #ded8ca">FAQ</a>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a class="hv-pill" href="#apply" style="background: #faf9f5; color: #171717; font-size: 14.5px; font-weight: 600; padding: 11px 16px; border-radius: 10px">Apply</a>
+    <details class="m-nav">
+      <summary aria-label="Menu" role="button">
+        <svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </summary>
+      <div class="m-nav-panel">
+        <a href="/baselines/">Baselines</a>
+        <a href="/#context">Context</a>
+        <a href="/#platform">Platform</a>
+        <a href="/#stories">Customers</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://docs.orunbase.com">Docs</a>
+        <a href="https://app.orunbase.com/login">Sign in</a>
+      </div>
+    </details>
+  </div>
+</nav>
+</div>
+
+<header class="pad" style="max-width: 1160px; margin: 0 auto; padding: 64px 32px 44px; display: flex; flex-direction: column; gap: 18px">
+  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #8f887c">SELECTIVE · APPLICATION ONLY</div>
+  <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 60px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; margin: 0">Startup Program</h1>
+  <p class="lede" style="font-size: 21px; line-height: 1.45; color: #d5cfc0; margin: 0; max-width: 46ch">Six months on our Scale tier, fully covered — for a small number of startups we accept each quarter.</p>
+  <p style="font-size: 15.5px; line-height: 1.6; color: #b4ada0; margin: 0; max-width: 72ch; text-wrap: pretty">Golden paths, guardrails, and full product context for your agents from day one, with a platform engineer on your migration. We review every application and accept the teams we can genuinely accelerate. Apply with your work email.</p>
+</header>
+
+<section class="pad" style="max-width: 1160px; margin: 0 auto; padding: 0 32px 24px">
+  <div style="border: 1px solid #2c2a25; border-radius: 18px; background: #1b1a18; overflow: hidden">
+    <div class="tier-grid" style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #dcd6c8">
+      <div class="tier-cell" style="padding: 26px 32px; border-right: 1px solid #dcd6c8">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a49d92">TIER</div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700">Scale</div>
+          <div style="font-size: 13.5px; color: #aaa398">Our most complete plan, unlimited services</div>
+        </div>
+      </div>
+      <div class="tier-cell" style="padding: 26px 32px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a49d92">PROGRAM LENGTH</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700">6 months</div>
+        <div style="font-size: 13.5px; color: #aaa398">Starts the day you onboard</div>
+      </div>
+    </div>
+    <div class="tier-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0">
+      <div class="tier-cell" style="padding: 26px 32px; border-right: 1px solid #dcd6c8; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a49d92">INCLUDED</div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: var(--acdark); font-family: 'JetBrains Mono', monospace; font-size: 12px">✓</span><span>Scale tier for 6 months, unlimited services</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: var(--acdark); font-family: 'JetBrains Mono', monospace; font-size: 12px">✓</span><span>Usage credits for agent sessions and compute</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: var(--acdark); font-family: 'JetBrains Mono', monospace; font-size: 12px">✓</span><span>Premium P1 support and a shared Slack channel</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: var(--acdark); font-family: 'JetBrains Mono', monospace; font-size: 12px">✓</span><span>A platform engineer on your migration, first week</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: var(--acdark); font-family: 'JetBrains Mono', monospace; font-size: 12px">✓</span><span>Preview access to new features</span></div>
+      </div>
+      <div class="tier-cell" style="padding: 26px 32px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a49d92">WHO WE ACCEPT</div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: #9a938a; font-family: 'JetBrains Mono', monospace; font-size: 12px">→</span><span>Founded within the last two years, under 20 engineers</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: #9a938a; font-family: 'JetBrains Mono', monospace; font-size: 12px">→</span><span>Building on agents and shipping to real users</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: #9a938a; font-family: 'JetBrains Mono', monospace; font-size: 12px">→</span><span>Not already a paying Orunbase customer</span></div>
+        <div style="display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: #dcd6c8"><span style="color: #9a938a; font-family: 'JetBrains Mono', monospace; font-size: 12px">→</span><span>A team we can move to production inside a week</span></div>
+        <a href="https://docs.orunbase.com" style="font-size: 13.5px; font-weight: 600; margin-top: 4px">More about our pricing →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="pad" style="max-width: 1160px; margin: 0 auto; padding: 48px 32px 88px">
+  <div id="apply-root"></div>
+  <noscript>
+    <div class="f-done" style="border: 1px solid #2c2a25; border-radius: 20px; background: #1b1a18; padding: 32px 40px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700">Apply to the Startup Program</div>
+      <div style="font-size: 15px; line-height: 1.6; color: #b4ada0">The application form needs JavaScript. Email <a href="mailto:startups@orunbase.com">startups@orunbase.com</a> with your startup, stack, team size and pitch, and we'll take it from there.</div>
+    </div>
+  </noscript>
+</section>
+
+<section id="faq" style="border-top: 1px solid #292722; background: #181716">
+  <div class="pad" style="max-width: 1160px; margin: 0 auto; padding: 88px 32px">
+    <h2 class="h2-md" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 32px">Questions and answers</h2>
+    <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid #292722">
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">What is the Orunbase Startup Program?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">Six months on our Scale tier, fully covered, plus credits and premium support — for a limited number of startups we accept each quarter.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">Who is eligible?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">Startups founded within the last two years with fewer than 20 engineers, building with coding agents, and not already paying customers. Any stack, funded or bootstrapped.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">How selective is it?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">We accept a small cohort each quarter so every team gets a platform engineer’s attention. Strong applications are specific about what they’re building and where their platform hurts.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">How do I apply?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">Fill in the form above with your work email. We review weekly and reply within two business days either way.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">What does the program include?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">Unlimited services on Scale, usage credits, P1 support with a shared Slack channel, hands-on migration help, and preview access to new features.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">How long does it last?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">Six months, starting the day you onboard rather than the day you’re accepted.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">What happens when it ends?</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">You move onto standard pricing with startup terms, and we’ll size the plan with you a month before the program ends. Nothing switches off without notice.</p>
+      </div>
+      <div class="faq-row" style="border-bottom: 1px solid #292722; padding: 22px 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px">
+        <h3 style="font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em">I have more questions.</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #c2bbab; margin: 0; text-wrap: pretty">Email startups@orunbase.com and a human will answer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #0b0b0b; color: #c3bcac">
+  <div class="pad" style="max-width: 1160px; margin: 0 auto; padding: 40px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
+    <a href="/" style="display: flex; align-items: center; gap: 9px; color: #f2efe8">
+      <svg width="23" height="23" viewBox="0 0 48 48" aria-hidden="true" style="display:block"><path d="M15.06 30 A9.8 9.8 0 1 1 32.94 30 Z" fill="#faf9f5"></path><path d="M16.7 32.8 A9.8 9.8 0 0 0 31.3 32.8 Z" fill="#B8862F"></path></svg>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px">orunbase</span>
+    </a>
+    <div style="font-size: 12.5px; color: #8b857a">© 2026 Orunbase, Inc.</div>
+  </div>
+</footer>
+
+<script>
+/* The phone menu is a <details>, so it opens and closes without script. This
+   only handles what CSS cannot: dismissing it after a tap on a same-page
+   anchor — #faq and #apply, where nothing navigates. */
+(function () {
+  var menu = document.querySelector('.m-nav');
+  if (!menu) return;
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── The application form ────────────────────────────────────────────
+  // Four collapsible sections over one flat form object. Progress is the
+  // share of ALL fields filled, not just required ones — the bar is a
+  // nudge toward a complete application, while `REQUIRED` is what the
+  // submit actually gates on.
+  //
+  // There is no backend on this Worker (assets only), so submitting
+  // composes a mail to startups@orunbase.com with the answers. The form
+  // is never silently swallowed.
+
+  var APPLY_TO = 'startups@orunbase.com';
+
+  var GROUPS = [
+    { title: 'The company', hint: 'Who you are and what you do', keys: ['startup', 'website', 'industry', 'founded', 'funding', 'investor'] },
+    { title: 'Team & stack', hint: 'How you build today', keys: ['teamSize', 'location', 'stack', 'agents', 'services', 'org'] },
+    { title: 'Your pitch', hint: 'What you’re building, where it hurts', keys: ['pitch'] },
+    { title: 'About you', hint: 'So we know who to reply to', keys: ['firstName', 'lastName', 'role', 'email', 'linkedin'] }
+  ];
+
+  var REQUIRED = ['startup', 'firstName', 'email'];
+
+  var SPEC = [
+    { k: 'startup', label: 'Startup name', span: 1, type: 'text', placeholder: 'Acme, Inc.' },
+    { k: 'website', label: 'Website', span: 1, type: 'text', placeholder: 'https://' },
+    { k: 'industry', label: 'Industry', span: 1, type: 'text', placeholder: 'Fintech, devtools, health…' },
+    { k: 'founded', label: 'When were you founded?', span: 1, type: 'text', placeholder: 'e.g. March 2025' },
+    { k: 'funding', label: 'Total funding raised', span: 1, type: 'select', options: ['Bootstrapped', 'Pre-seed', 'Seed', 'Series A', 'Later'] },
+    { k: 'investor', label: 'Partner / investor', span: 1, type: 'select', options: ['None', 'Accelerator', 'Angel-backed', 'Institutional VC', 'Other'] },
+    { k: 'teamSize', label: 'Engineering team size', span: 1, type: 'select', options: ['1–3', '4–10', '11–20', '20+'] },
+    { k: 'location', label: 'Main location', span: 1, type: 'text', placeholder: 'City, country' },
+    { k: 'stack', label: 'Current stack', span: 1, type: 'text', placeholder: 'Lovable, Vercel, GitHub, AWS…' },
+    { k: 'agents', label: 'Coding agents in use', span: 1, type: 'text', placeholder: 'Claude Code, Codex, Cursor…' },
+    { k: 'services', label: 'Services in production (even if zero)', span: 1, type: 'text', placeholder: '0' },
+    { k: 'org', label: 'Orunbase organization slug', span: 1, type: 'text', placeholder: 'acme' },
+    { k: 'pitch', label: 'Your pitch: what are you building, and where does your platform hurt? (100 words max)', span: 2, type: 'area', placeholder: 'Keep it short and concrete.' },
+    { k: 'firstName', label: 'First name', span: 1, type: 'text', placeholder: 'Priya' },
+    { k: 'lastName', label: 'Last name', span: 1, type: 'text', placeholder: 'Raman' },
+    { k: 'role', label: 'Role', span: 1, type: 'text', placeholder: 'Co-founder & CTO' },
+    { k: 'email', label: 'Work email', span: 1, type: 'text', placeholder: 'you@yourstartup.com' },
+    { k: 'linkedin', label: 'LinkedIn profile', span: 2, type: 'text', placeholder: 'https://linkedin.com/in/…' }
+  ];
+
+  var PERSONAL = /@(gmail|yahoo|outlook|hotmail|icloud|proton(mail)?)\./i;
+  var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  var state = { submitted: false, error: '', form: {}, open: 0 };
+  var root = document.getElementById('apply-root');
+
+  function v(k) { return state.form[k] == null ? '' : state.form[k]; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function allKeys() {
+    return GROUPS.reduce(function (acc, g) { return acc.concat(g.keys); }, []);
+  }
+
+  function fieldHtml(k) {
+    var s = SPEC.filter(function (x) { return x.k === k; })[0];
+    var val = v(k);
+    var req = REQUIRED.indexOf(k) >= 0 ? ' *' : '';
+    var control;
+    if (s.type === 'select') {
+      var opts = ['<option value="">Select…</option>'].concat(s.options.map(function (o) {
+        return '<option value="' + esc(o) + '"' + (val === o ? ' selected' : '') + '>' + esc(o) + '</option>';
+      })).join('');
+      control = '<select data-k="' + k + '" id="f-' + k + '">' + opts + '</select>';
+    } else if (s.type === 'area') {
+      var words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      control = '<textarea rows="4" id="f-' + k + '" data-k="' + k + '" placeholder="' + esc(s.placeholder) + '" style="resize: vertical">' + esc(val) + '</textarea>' +
+        '<div style="font-size: 11.5px; color: #a49d92; text-align: right; font-family: \'JetBrains Mono\', monospace">' + words + ' / 100 words</div>';
+    } else {
+      control = '<input type="text" id="f-' + k + '" data-k="' + k + '" placeholder="' + esc(s.placeholder) + '" value="' + esc(val) + '">';
+    }
+    return '<div style="grid-column: span ' + s.span + '; display: flex; flex-direction: column; gap: 6px">' +
+      '<label for="f-' + k + '">' + esc(s.label) + '<span style="color: var(--acdark)">' + req + '</span></label>' +
+      control +
+      '</div>';
+  }
+
+  function sectionHtml(g, gi) {
+    var done = g.keys.filter(function (k) { return v(k).trim(); }).length;
+    var complete = done === g.keys.length;
+    var open = state.open === gi;
+    var bg = open ? '#1e1d1a' : 'transparent';
+    var dotBg = complete ? '#1c3327' : 'transparent';
+    var dotBorder = complete ? '#2f6a48' : (open ? '#dcbb6b' : '#3a3630');
+    var dotColor = complete ? '#7fd6a4' : (open ? '#dcbb6b' : '#a49d92');
+    var dotLabel = complete ? '✓' : String(gi + 1);
+
+    var body = '';
+    if (open) {
+      body = '<div class="f-body" style="padding: 4px 40px 30px">' +
+        '<div class="field-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">' +
+        g.keys.map(fieldHtml).join('') +
+        '</div>' +
+        (gi < GROUPS.length - 1
+          ? '<button type="button" class="hv-continue f-continue" data-next="' + gi + '" style="margin-top: 22px; background: transparent; border: 1px solid #3a3630; color: #e6e1d5; font-family: \'Schibsted Grotesk\', sans-serif; font-weight: 600; font-size: 14.5px; padding: 11px 22px; border-radius: 10px; cursor: pointer">Continue →</button>'
+          : '') +
+        '</div>';
+    }
+
+    return '<div style="border-bottom: 1px solid #2c2a25; background: ' + bg + '">' +
+      '<div class="hv-row f-row" role="button" tabindex="0" aria-expanded="' + open + '" data-toggle="' + gi + '" style="display: flex; align-items: center; gap: 18px; padding: 22px 40px; cursor: pointer">' +
+        '<div style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid ' + dotBorder + '; background: ' + dotBg + '; color: ' + dotColor + '; display: grid; place-items: center; font-family: \'JetBrains Mono\', monospace; font-size: 11.5px; font-weight: 600; flex-shrink: 0">' + dotLabel + '</div>' +
+        '<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">' +
+          '<div style="font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em">' + esc(g.title) + '</div>' +
+          '<div style="font-size: 13px; color: #a49d92">' + esc(g.hint) + '</div>' +
+        '</div>' +
+        '<div style="font-family: \'JetBrains Mono\', monospace; font-size: 11.5px; color: ' + (complete ? '#7fd6a4' : '#a49d92') + '">' + done + '/' + g.keys.length + '</div>' +
+        '<div style="font-size: 13px; color: #a49d92; width: 14px; text-align: center">' + (open ? '–' : '+') + '</div>' +
+      '</div>' + body +
+    '</div>';
+  }
+
+  function render(focusKey, caret) {
+    if (state.submitted) {
+      root.innerHTML =
+        '<div class="f-done" style="border: 1px solid #2f6a48; background: #14251b; border-radius: 16px; padding: 40px 44px; display: flex; flex-direction: column; gap: 10px">' +
+          '<div style="font-family: \'Bricolage Grotesque\', sans-serif; font-weight: 700; font-size: 24px">Application received</div>' +
+          '<div style="font-size: 15.5px; color: #a8d9bd; line-height: 1.55; max-width: 60ch">We review applications weekly and reply within two business days, whether or not you\'re accepted this round. Watch your work inbox.</div>' +
+        '</div>';
+      return;
+    }
+
+    var keys = allKeys();
+    var pct = Math.round(keys.filter(function (k) { return v(k).trim(); }).length / keys.length * 100);
+
+    root.innerHTML =
+      '<div style="border: 1px solid #2c2a25; border-radius: 20px; background: #1b1a18; overflow: hidden; box-shadow: 0 30px 70px -50px rgba(0,0,0,0.9)">' +
+        '<div class="f-head" style="padding: 32px 40px 24px; display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid #2c2a25">' +
+          '<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">' +
+            '<div style="display: flex; flex-direction: column; gap: 6px">' +
+              '<h2 style="font-family: \'Bricolage Grotesque\', sans-serif; font-size: 26px; letter-spacing: -0.02em; font-weight: 700; margin: 0">Apply to the Startup Program</h2>' +
+              '<p style="font-size: 14.5px; color: #b4ada0; margin: 0">Four short sections. Work email only — personal addresses aren\'t reviewed.</p>' +
+            '</div>' +
+            '<div style="display: flex; align-items: baseline; gap: 8px">' +
+              '<div style="font-family: \'Bricolage Grotesque\', sans-serif; font-size: 28px; font-weight: 700; color: var(--acdark)">' + pct + '%</div>' +
+              '<div style="font-size: 12.5px; color: #a49d92">complete</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="height: 4px; border-radius: 2px; background: #2c2a25; overflow: hidden">' +
+            '<div style="height: 100%; border-radius: 2px; background: var(--acdark); width: ' + pct + '%; transition: width 240ms ease"></div>' +
+          '</div>' +
+        '</div>' +
+        GROUPS.map(sectionHtml).join('') +
+        '<div class="f-foot" style="padding: 28px 40px 32px; display: flex; flex-direction: column; gap: 16px">' +
+          (state.error ? '<div style="font-size: 14px; color: #f08a72">' + esc(state.error) + '</div>' : '') +
+          '<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">' +
+            '<button type="button" id="apply-submit" class="hv-pill f-submit" style="background: #faf9f5; color: #171717; font-family: \'Schibsted Grotesk\', sans-serif; font-weight: 700; font-size: 15.5px; padding: 14px 30px; border-radius: 11px; border: none; cursor: pointer">Apply now</button>' +
+            '<div style="font-size: 12.5px; color: #a49d92; max-width: 56ch">Applying doesn\'t guarantee a place. By applying you agree to the program terms.</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    if (focusKey) {
+      var el = document.getElementById('f-' + focusKey);
+      if (el) {
+        el.focus();
+        if (caret != null && el.setSelectionRange && el.type !== 'email') {
+          try { el.setSelectionRange(caret, caret); } catch (e) { /* selects have no caret */ }
+        }
+      }
+    }
+  }
+
+  function submit() {
+    var email = v('email').trim();
+    if (!v('startup').trim()) {
+      state.error = 'Startup name is required — see “The company”.'; state.open = 0; render(); return;
+    }
+    if (!v('firstName').trim() || !email) {
+      state.error = 'Your name and work email are required — see “About you”.'; state.open = 3; render(); return;
+    }
+    if (!EMAIL.test(email) || PERSONAL.test(email)) {
+      state.error = 'Please apply with your work email — personal addresses aren’t reviewed.'; state.open = 3; render(); return;
+    }
+
+    var lines = GROUPS.map(function (g) {
+      return g.title + '\n' + g.keys.map(function (k) {
+        var s = SPEC.filter(function (x) { return x.k === k; })[0];
+        return '  ' + s.label + ': ' + (v(k).trim() || '—');
+      }).join('\n');
+    }).join('\n\n');
+
+    window.location.href = 'mailto:' + APPLY_TO +
+      '?subject=' + encodeURIComponent('Startup Program application — ' + v('startup').trim()) +
+      '&body=' + encodeURIComponent(lines);
+
+    state.submitted = true;
+    render();
+  }
+
+  root.addEventListener('input', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-k');
+    if (!k) return;
+    var caret = e.target.selectionStart;
+    state.form[k] = e.target.value;
+    state.error = '';
+    render(k, caret);
+  });
+
+  root.addEventListener('change', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-k');
+    if (!k || e.target.tagName !== 'SELECT') return;
+    state.form[k] = e.target.value;
+    state.error = '';
+    render(k);
+  });
+
+  function handleActivate(target) {
+    var toggle = target.closest('[data-toggle]');
+    var next = target.closest('[data-next]');
+    if (target.closest('#apply-submit')) { submit(); return true; }
+    if (next) { state.open = Number(next.getAttribute('data-next')) + 1; render(); return true; }
+    if (toggle) {
+      var gi = Number(toggle.getAttribute('data-toggle'));
+      state.open = state.open === gi ? -1 : gi;
+      render();
+      return true;
+    }
+    return false;
+  }
+
+  root.addEventListener('click', function (e) { handleActivate(e.target); });
+  root.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (!e.target.hasAttribute || !e.target.hasAttribute('data-toggle')) return;
+    e.preventDefault();
+    handleActivate(e.target);
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

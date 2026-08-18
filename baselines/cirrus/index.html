@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirrus — Orunbase baselines</title>
+<meta name="description" content="Identical bounded contexts, identical console, identical guardrails — with Cloudflare D1 as the database. One provider in the loop, one consent to give, one token to rotate. Built into your workspace by an agent in about 60 minutes.">
+<meta property="og:title" content="Cirrus — Orunbase baselines">
+<meta property="og:description" content="Identical bounded contexts, identical console, identical guardrails — with Cloudflare D1 as the database. One provider in the loop, one consent to give, one token to rotate. Built into your workspace by an agent in about 60 minutes.">
+<meta property="og:url" content="https://orunbase.com/baselines/cirrus/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://orunbase.com/baselines/cirrus/">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M5.06 31.58 A20.4 20.4 0 1 1 42.94 31.58 Z' fill='%23faf9f5'/%3E%3Cpath d='M10.43 39.23 A20.4 20.4 0 0 0 37.57 39.23 Z' fill='%23B8862F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lora:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --ground: #FAFAFA;
+    --card: #FFFFFF;
+    --ink: #171717;
+    --quiet: #737373;
+    --line: #E5E5E5;
+    --line-soft: #EFEFEF;
+    --fill: #F5F5F5;
+    --masthead-h: 56px;
+    --rail-w: 256px;
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { font-family: 'Lora', Georgia, serif; margin: 0; letter-spacing: -0.01em; font-weight: 600; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  /* Component names and repo slugs are the longest unbreakable strings here;
+     on a 320px phone they are what pushes a card past the viewport. */
+  code, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; overflow-wrap: anywhere; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── The masthead ─────────────────────────────────────────────────────
+     The console's band, verbatim in spirit: 56px, #171717 in every theme, a
+     rail-width left cell carrying the mark with the rail's own divider, and
+     the trail beside it. Ink under a light page rather than a themed token,
+     for the same reason the console does it — a themed token inverts out from
+     under a fixed ground. */
+  .mast { position: sticky; top: 0; z-index: 50; display: flex; align-items: stretch; height: var(--masthead-h); background: #171717; }
+  .mast-brand { display: flex; align-items: center; gap: 9px; padding: 0 12px; color: #FAFAFA; flex-shrink: 0; }
+  .mast-brand span { display: none; font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+  .mast-main { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 0 10px 0 4px; }
+
+  /* The trail is the navigation: it names where you are and every step back. */
+  .trail { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13.5px; }
+  .trail a { color: #A3A29E; white-space: nowrap; padding: 6px 0; }
+  .trail a:hover { color: #FAFAFA; }
+  .trail .sep { color: #4B4A47; }
+  .trail .here { color: #FAFAFA; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .mast-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .mast-link { display: none; color: #C9C9C4; font-size: 13.5px; font-weight: 500; padding: 8px 10px; border-radius: 8px; }
+  .mast-link:hover { color: #FAFAFA; background: #232322; }
+  .mast-cta { background: #FAFAFA; color: #171717; font-size: 13.5px; font-weight: 600; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+  .mast-cta:hover { background: #FFFFFF; }
+
+  /* The phone menu — a <details>, so it opens with JavaScript off. */
+  .m-nav > summary { list-style: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; color: #FAFAFA; }
+  .m-nav > summary::-webkit-details-marker { display: none; }
+  .m-nav > summary:focus-visible { outline: 2px solid #FAFAFA; outline-offset: 2px; }
+  .m-nav[open] > summary { background: #232322; }
+  .m-nav .i-close, .m-nav[open] .i-open { display: none; }
+  .m-nav[open] .i-close { display: block; }
+  .m-nav-panel {
+    position: absolute; top: var(--masthead-h); left: 0; right: 0; z-index: 60;
+    background: #171717; padding: 4px 20px 14px; display: flex; flex-direction: column;
+    box-shadow: 0 24px 40px -28px rgba(0,0,0,0.8);
+  }
+  .m-nav-panel a { color: #C9C9C4; font-size: 15.5px; font-weight: 500; padding: 14px 0; border-bottom: 1px solid #262625; }
+  .m-nav-panel a:last-child { border-bottom: none; }
+
+  /* ── Page rhythm ─────────────────────────────────────────────────────── */
+  .head { padding: 56px 0 8px; }
+  .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--quiet); }
+  .title { font-size: clamp(32px, 8vw, 46px); line-height: 1.1; margin: 16px 0 0; }
+  .lede { font-size: 17px; line-height: 1.62; color: #4A4A4A; max-width: 60ch; margin-top: 16px; }
+  .sec { padding: 64px 0; }
+  .sec + .sec { border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head h2 { font-size: clamp(24px, 5.6vw, 30px); line-height: 1.16; }
+  .sec-head p { font-size: 15.5px; line-height: 1.6; color: var(--quiet); max-width: 62ch; margin-top: 10px; }
+
+  .btn { display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 13px 20px; min-height: 46px; border-radius: 10px; box-sizing: border-box; }
+  .btn-p { background: var(--ink); color: #FFFFFF; }
+  .btn-p:hover { background: #000000; }
+  .btn-g { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn-g:hover { border-color: #D4D4D4; background: #FCFCFC; }
+  .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #5A5A5A; border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 5px 9px; }
+  .chip-k { color: var(--ink); background: var(--fill); border-color: #DEDEDE; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 18px; }
+  .card p { font-size: 14.5px; line-height: 1.6; color: var(--quiet); }
+  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+
+  /* ── Registry entries ─────────────────────────────────────────────────
+     Spacious and scannable: a name, one line, the stack, and a labelled fact
+     grid. The prose that explains a baseline lives on its own page — a
+     registry row is for comparing entries, not reading them. */
+  .reg { display: grid; gap: 14px; }
+  .reg-row { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 22px; }
+  .reg-row:hover { border-color: #D0D0D0; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 28px -22px rgba(0,0,0,0.3); }
+  .reg-top { display: flex; align-items: baseline; gap: 10px 12px; flex-wrap: wrap; }
+  .reg-top h2 { font-size: clamp(24px, 6vw, 28px); }
+  .reg-top .id { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A5A5A; background: var(--fill); border: 1px solid #E0E0E0; border-radius: 6px; padding: 3px 8px; }
+  .reg-top .go { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .reg-row .sum { font-size: 16px; line-height: 1.55; color: #4A4A4A; margin-top: 12px; max-width: 68ch; }
+  /* Wraps rather than forcing the row wider than the page: the provider value
+     ("Cloudflare + Supabase") is the longest unbreakable string here, and on a
+     320px phone it is what would push the page sideways. */
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line-soft); }
+  .facts div b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+  .facts div span { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: #909090; margin-bottom: 6px; }
+
+  /* ── A baseline page ──────────────────────────────────────────────────── */
+  .stats { display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .stat { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .stat:last-child { border-bottom: none; }
+  .stat b { display: block; font-family: 'Lora', Georgia, serif; font-size: 27px; font-weight: 600; line-height: 1.15; }
+  .stat span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--quiet); }
+
+  /* The in-page section nav — the second half of "proper navigation". These
+     pages are long; the trail says where you are, this says what is below. */
+  .jump { position: sticky; top: var(--masthead-h); z-index: 30; background: rgba(250,250,250,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .jump-in { display: flex; gap: 4px; overflow-x: auto; max-width: 1100px; margin: 0 auto; padding: 0 12px; scrollbar-width: none; }
+  .jump-in::-webkit-scrollbar { display: none; }
+  .jump-in a { font-size: 13.5px; font-weight: 500; color: var(--quiet); padding: 14px 12px; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .jump-in a:hover { color: var(--ink); border-bottom-color: #D4D4D4; }
+
+  .arc { padding-top: 30px; margin-top: 30px; border-top: 1px solid var(--line-soft); }
+  .arc:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .arc-head { margin-bottom: 20px; }
+  .arc-head h3 { font-size: clamp(20px, 5vw, 24px); margin-top: 6px; }
+  .arc-head p { font-size: 15px; line-height: 1.6; color: var(--quiet); margin-top: 10px; max-width: 66ch; }
+  .phase { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-bottom: 10px; }
+  .phase-n { font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 500; color: #909090; }
+  .phase h4 { font-size: 17px; margin: 0 0 7px; }
+  .phase p { font-size: 14.5px; line-height: 1.6; color: #4A4A4A; }
+  .phase .verified { font-size: 13.5px; line-height: 1.6; color: var(--quiet); grid-column: 2; }
+  .phase .verified b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.09em; color: #A0A0A0; text-transform: uppercase; margin-bottom: 5px; font-weight: 500; }
+  .phase-time { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #909090; margin-top: 8px; display: block; }
+
+  .comp-group { margin-bottom: 40px; }
+  .comp-group > h3 { font-size: 17px; margin-bottom: 5px; }
+  .comp-group > p.sub { font-size: 14px; color: var(--quiet); margin-bottom: 16px; max-width: 66ch; }
+  .comp { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-bottom: 8px; }
+  .comp code { font-size: 12.5px; color: var(--ink); }
+  .comp p { font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
+  .comp-dense { display: flex; flex-wrap: wrap; gap: 7px; }
+  .comp-dense code { font-size: 12px; color: #5A5A5A; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 10px; }
+
+  .lane { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .lane-head { padding: 22px; border-bottom: 1px solid var(--line); }
+  .lane-head h3 { font-size: 18px; }
+  .lane-head code { display: block; font-size: 11.5px; color: #909090; margin-bottom: 8px; }
+  .lane-head p { font-size: 14.5px; line-height: 1.6; color: var(--quiet); margin-top: 8px; }
+  .lane-body { display: grid; grid-template-columns: 1fr; }
+  .lane-col { padding: 20px 22px; border-bottom: 1px solid var(--line); }
+  .lane-col:last-child { border-bottom: none; }
+  .lane-col > b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: #A0A0A0; font-weight: 500; margin-bottom: 4px; }
+  .lane-col > .prof { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A5A5A; margin-bottom: 14px; display: block; }
+  .lane-col li { font-size: 13.5px; line-height: 1.5; color: #4A4A4A; padding: 6px 0 6px 18px; position: relative; }
+  .lane-col li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 5px; height: 5px; border-radius: 50%; background: #CFCFCF; }
+  .lane-col .note { margin-top: 14px; font-size: 12.5px; line-height: 1.55; color: var(--quiet); border-left: 2px solid var(--line); padding-left: 11px; }
+
+  .rail { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .rail h3 { font-size: 16.5px; margin: 9px 0 8px; line-height: 1.3; }
+  .rail p { font-size: 13.5px; line-height: 1.6; color: var(--quiet); }
+
+  .cta { text-align: center; padding: 72px 0; border-top: 1px solid var(--line); }
+  .cta h2 { font-size: clamp(26px, 6.5vw, 34px); line-height: 1.14; }
+  .cta p { margin: 14px auto 0; }
+  .cta .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+
+  .foot { border-top: 1px solid var(--line); padding: 30px 0 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; font-size: 13.5px; color: var(--quiet); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .foot-links a { color: var(--quiet); padding: 8px 0; }
+  .foot-links a:hover { color: var(--ink); }
+
+  @media (min-width: 480px) {
+    .mast-brand { padding: 0 16px; gap: 9px; }
+    .mast-brand span { display: inline; }
+    .mast-main { gap: 14px; padding: 0 14px 0 12px; }
+    .mast-cta { padding: 8px 14px; }
+  }
+
+  /* ≥640px: two columns and side-by-side buttons. */
+  @media (min-width: 640px) {
+    .wrap { padding: 0 28px; }
+    .grid.g2, .grid.g3 { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: 1px solid var(--line); }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .facts { display: flex; flex-wrap: wrap; gap: 20px 40px; }
+    .comp { flex-direction: row; gap: 14px; align-items: baseline; }
+    .comp code { flex-shrink: 0; min-width: 200px; }
+    .btn { display: inline-flex; }
+    .btn-row, .cta .btns { flex-direction: row; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .reg-top .go { margin-left: auto; }
+    .foot { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+
+  /* ≥981px: the desktop arrangement — the rail cell, the inline nav, and the
+     roomier rhythm a registry is supposed to have. */
+  @media (min-width: 981px) {
+    .wrap { padding: 0 32px; }
+    .mast-brand { width: var(--rail-w); box-sizing: border-box; border-right: 1px solid rgba(237,234,224,0.14); }
+    .mast-main { padding: 0 20px; }
+    .mast-link { display: inline-flex; }
+    .m-nav { display: none; }
+    .head { padding: 76px 0 8px; }
+    .sec { padding: 88px 0; }
+    .sec-head { margin-bottom: 44px; }
+    .grid.g3 { grid-template-columns: repeat(3, 1fr); }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 22px 24px; border-bottom: none; border-right: 1px solid var(--line); }
+    .stat:nth-child(2n) { border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: none; }
+    .stat b { font-size: 30px; }
+    .reg-row { padding: 34px 32px; }
+    .arc { padding-top: 40px; margin-top: 40px; }
+    .arc-head { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+    .arc-head p { margin-top: 6px; }
+    .phase { grid-template-columns: 56px 1fr 1fr; gap: 24px; padding: 22px 24px; }
+    .phase .verified { grid-column: auto; }
+    .lane-body { grid-template-columns: 1fr 1fr; }
+    .lane-col { border-bottom: none; border-right: 1px solid var(--line); }
+    .lane-col:last-child { border-right: none; }
+    .cta { padding: 104px 0; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="mast-brand" href="/" aria-label="Orunbase home">
+    <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" style="display:block"><path d="M15.06 30 A9.8 9.8 0 1 1 32.94 30 Z" fill="#FAFAFA"></path><path d="M16.7 32.8 A9.8 9.8 0 0 0 31.3 32.8 Z" fill="#B8862F"></path></svg>
+    <span>orunbase</span>
+  </a>
+  <div class="mast-main">
+    <nav class="trail" aria-label="Breadcrumb"><a href="/baselines/">Baselines</a><span class="sep">/</span><span class="here">Cirrus</span></nav>
+    <div class="mast-right">
+      <a class="mast-link" href="/">Platform</a>
+      <a class="mast-link" href="/startup-program">Startup Program</a>
+      <a class="mast-link" href="https://docs.orunbase.com">Docs</a>
+      <a class="mast-cta" href="https://app.orunbase.com">Open console</a>
+      <details class="m-nav">
+        <summary aria-label="Menu" role="button">
+          <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </summary>
+        <div class="m-nav-panel">
+          <a href="/">Platform</a>
+          <a href="/startup-program">Startup Program</a>
+          <a href="https://docs.orunbase.com">Docs</a>
+          <a href="https://app.orunbase.com/login">Sign in</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="On this page">
+  <div class="jump-in">
+    <a href="#phases">Phases</a>
+    <a href="#components">Components</a>
+    <a href="#checks">Checks</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#guardrails">Guardrails</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="head">
+    <div class="chips" style="margin-bottom: 20px">
+      <span class="chip chip-k">baseline-v1</span>
+      <span class="chip">Cloudflare</span>
+      <span class="chip">~60 min</span>
+    </div>
+    <h1 class="title" style="margin-top: 0">Cirrus</h1>
+    <p class="lede">Identical bounded contexts, identical console, identical guardrails — with Cloudflare D1 as the database. One provider in the loop, one consent to give, one token to rotate.</p>
+    <div class="btn-row">
+      <a class="btn btn-p" href="https://app.orunbase.com/start?baseline=cirrus">Build this baseline</a>
+      <a class="btn btn-g" href="https://github.com/sourceplane/cirrus">View the repository</a>
+    </div>
+  </header>
+
+  <div style="padding: 44px 0 0">
+    <div class="stats">
+      <div class="stat"><b>43</b><span>components</span></div>
+      <div class="stat"><b>12</b><span>bounded contexts</span></div>
+      <div class="stat"><b>3</b><span>environments</span></div>
+      <div class="stat"><b>~50–65 minutes</b><span>to live</span></div>
+    </div>
+    <p style="font-size: 13px; color: var(--quiet); margin-top: 12px">Shorter than Lumen because there is no external database project to wait on.</p>
+  </div>
+
+  <div class="sec" id="phases" style="border-top: 1px solid var(--line); margin-top: 56px">
+    <div class="sec-head">
+      <div class="kicker">The arc</div>
+      <h2>Eight phases, in four arcs.</h2>
+      <p>Each phase applies its slice, lands it as a pull request, watches the deployment converge, then verifies that what it built is answering. Every phase is idempotent.</p>
+    </div>
+    <div class="arc">
+      <div class="arc-head">
+        <div>
+          <div class="kicker">ARC 01</div>
+          <h3>The repository baseline</h3>
+        </div>
+        <p>Before anything can be built there has to be somewhere to build it, and something that knows how. These two phases create the repository and land the shared foundation every later component compiles against.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-n">01</div>
+        <div>
+          <h4>Scaffold</h4>
+          <p>The GitHub repository, created and linked to your workspace, carrying its declared intent, its CI, its bootstrap flows, its tooling, and your product identity applied throughout.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>The repository is pushed and workspace-linked.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-n">02</div>
+        <div>
+          <h4>Foundation</h4>
+          <p>Nine shared packages: contracts, database, policy engine, SDK, CLI and the rest.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>Every package's verify lane is green on the pull request and again on main.</div>
+      </div>
+    </div>
+    <div class="arc">
+      <div class="arc-head">
+        <div>
+          <div class="kicker">ARC 02</div>
+          <h3>The infrastructure baseline</h3>
+        </div>
+        <p>The data plane arrives as components with the same lifecycle as your code — planned on the pull request, applied on merge, with credentials brokered per run rather than parked in a secret store.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-n">03</div>
+        <div>
+          <h4>Infrastructure</h4>
+          <p>The database, the connection layer, the edge key-value namespace, and the migration component — each a Terraform or migration component with its own lane.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>The wiring secrets are published and readable by the components that need them.</div>
+      </div>
+    </div>
+    <div class="arc">
+      <div class="arc-head">
+        <div>
+          <div class="kicker">ARC 03</div>
+          <h3>The product surface</h3>
+        </div>
+        <p>The part your customers touch: the bounded contexts, the single public API in front of them, and the console. Each phase deploys to stage and prod and proves the result over HTTP before the next begins.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-n">04</div>
+        <div>
+          <h4>Workers</h4>
+          <p>The twelve bounded-context Workers, with their service bindings and entitlement gates.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>Convergence is green and every binding is restored.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-n">05</div>
+        <div>
+          <h4>Edge</h4>
+          <p>The single public API surface in front of the fleet — idempotency, rate limiting, actor resolution.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>The health endpoint answers 200 on stage and prod.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-n">06</div>
+        <div>
+          <h4>Console</h4>
+          <p>The Next.js console on Workers and Static Assets, per environment.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>The console and the edge both serve live.</div>
+      </div>
+    </div>
+    <div class="arc">
+      <div class="arc-head">
+        <div>
+          <div class="kicker">ARC 04</div>
+          <h3>Domain and documented state</h3>
+        </div>
+        <p>The last arc turns a running deployment into an operable one: your domain in front of it, and a written record of what is live — generated from what was actually probed, not from what was intended.</p>
+      </div>
+      <div class="phase">
+        <div class="phase-n">07</div>
+        <div>
+          <h4>Domain</h4>
+          <p>Your custom domain, attached per environment. Optional — workers.dev URLs work without it.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>Convergence is green and the zone resolves.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-n">08</div>
+        <div>
+          <h4>Docs</h4>
+          <p>A deployment manifest and an operating contract, written into the repository.</p>
+          
+        </div>
+        <div class="verified"><b>Verified by</b>The committed manifest matches probed reality.</div>
+      </div>
+    </div>
+    <p style="font-size: 13.5px; line-height: 1.6; color: var(--quiet); margin-top: 26px; max-width: 70ch">With no external database project to create, phase 03 is the shortest of the infrastructure phases rather than the longest.</p>
+  </div>
+
+  <div class="sec" id="components">
+    <div class="sec-head">
+      <div class="kicker">Components</div>
+      <h2>Everything is a component.</h2>
+      <p>Infrastructure, migrations and test suites declare themselves the same way a service does — a manifest naming an owner, a golden path, and the environments it subscribes to.</p>
+    </div>
+
+    <div class="comp-group">
+      <h3>Data plane &amp; migrations</h3>
+      <p class="sub">A Cloudflare D1 database per environment plus the edge KV namespace. No second cloud account, no long-lived credentials at rest — Terraform's provider credentials are brokered per run from the workspace's Cloudflare connection.</p>
+      <div class="comp"><code>cloudflare-d1</code><p>The D1 database for stage and prod.</p></div>
+      <div class="comp"><code>cloudflare-kv</code><p>The KV namespace backing the edge idempotency and rate-limit stores.</p></div>
+      <div class="comp"><code>cloudflare-domain</code><p>The zone, and the custom-domain attach for each environment's console.</p></div>
+      <div class="comp"><code>db-migrate</code><p>Applies the migration set to each live environment — planned on the pull request, applied on merge.</p></div>
+    </div>
+
+    <div class="comp-group">
+      <h3>Bounded contexts</h3>
+      <p class="sub">Twelve private Workers, each owning its own schema and reachable only over service bindings.</p>
+      <div class="comp"><code>identity-worker</code><p>Authentication runtime: sessions, token mint and refresh, magic-link and OAuth flows.</p></div>
+      <div class="comp"><code>membership-worker</code><p>Organizations, members, roles, invitations and join requests — the tenancy spine.</p></div>
+      <div class="comp"><code>projects-worker</code><p>Projects and their environments inside a workspace.</p></div>
+      <div class="comp"><code>policy-worker</code><p>Authorization decisions. Every permission question in the product resolves here, against one engine.</p></div>
+      <div class="comp"><code>events-worker</code><p>The event stream and the audit trail — streams, groups, dead letters, and a scheduled retention sweep.</p></div>
+      <div class="comp"><code>notifications-worker</code><p>Notification rules, channels and delivery for the whole platform.</p></div>
+      <div class="comp"><code>webhooks-worker</code><p>Outbound webhook endpoints, subscriptions and delivery attempts, with signed payloads.</p></div>
+      <div class="comp"><code>billing-worker</code><p>Plans, checkout, entitlements. Private by construction — reachable only over a service binding, never from the edge.</p></div>
+      <div class="comp"><code>metering-worker</code><p>Usage recording and quota checks behind the entitlement gates.</p></div>
+      <div class="comp"><code>config-worker</code><p>The read surface for configuration, secrets and feature flags.</p></div>
+      <div class="comp"><code>integrations-worker</code><p>Provider connections, the GitHub App installation, the inbound delivery inbox, and the repo-scoped token broker.</p></div>
+      <div class="comp"><code>admin-worker</code><p>Internal support and administration diagnostics — every call audited.</p></div>
+    </div>
+
+    <div class="comp-group">
+      <h3>The public surface</h3>
+      <div class="comp"><code>api-edge</code><p>The single public API: actor resolution, idempotent replay, rate limiting, and a typed facade per bounded context.</p></div>
+      <div class="comp"><code>web-console-next</code><p>The Next.js console on Workers and Static Assets, deployed per environment behind your domain.</p></div>
+    </div>
+
+    <div class="comp-group">
+      <h3>Shared packages</h3>
+      <p class="sub">Compiled into every Worker, so a contract change is a compile error rather than a production surprise.</p>
+      <div class="comp"><code>contracts</code><p>Wire types and schemas. Every worker, the SDK and the console read the same file.</p></div>
+      <div class="comp"><code>db</code><p>Schema, repositories and the migration set, one module per bounded context.</p></div>
+      <div class="comp"><code>shared</code><p>Cross-cutting runtime helpers shared by every Worker.</p></div>
+      <div class="comp"><code>policy-engine</code><p>The authorization engine, the predicate evaluator for secret conditions and flag targeting, and deterministic flag bucketing.</p></div>
+      <div class="comp"><code>sdk</code><p>Runtime-agnostic TypeScript SDK for the control-plane API.</p></div>
+      <div class="comp"><code>cli</code><p>First-class CLI over the same API, sharing the SDK's types.</p></div>
+      <div class="comp"><code>notifications-client</code><p>Typed client for emitting notifications from any context.</p></div>
+      <div class="comp"><code>webhook-verifier</code><p>Signature verification, published for your customers to use.</p></div>
+      <div class="comp"><code>testing</code><p>Shared fixtures and harnesses the per-context test packages build on.</p></div>
+    </div>
+
+    <div class="comp-group">
+      <h3>Test packages</h3>
+      <p class="sub">16 suites, each declared as a component beside the context it covers.</p>
+      <div class="comp-dense">
+        <code>admin-worker-tests</code>
+        <code>api-edge-tests</code>
+        <code>billing-worker-tests</code>
+        <code>config-worker-tests</code>
+        <code>contracts-tests</code>
+        <code>db-tests</code>
+        <code>identity-worker-tests</code>
+        <code>integrations-worker-tests</code>
+        <code>membership-worker-tests</code>
+        <code>metering-worker-tests</code>
+        <code>notifications-client-tests</code>
+        <code>notifications-worker-tests</code>
+        <code>policy-engine-tests</code>
+        <code>policy-worker-tests</code>
+        <code>projects-worker-tests</code>
+        <code>web-console-next-tests</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="checks">
+    <div class="sec-head">
+      <div class="kicker">Checks</div>
+      <h2>The checks belong to the golden path.</h2>
+      <p>A component's manifest names a composition and nothing else about its pipeline. The composition owns what runs on a pull request, what runs on merge, and what each is allowed to touch.</p>
+    </div>
+    <div class="grid" style="gap: 16px">
+      <div class="lane">
+      <div class="lane-head">
+        <code>type: turbo-package</code>
+        <h3>Shared package</h3>
+        <p>The workspace packages every Worker compiles against — contracts, database, policy engine, SDK, CLI — and the per-context test suites that sit beside them.</p>
+      </div>
+      <div class="lane-body">
+        <div class="lane-col">
+        <b>On every pull request</b>
+        <span class="prof">profile: quick-check</span>
+        <ul><li>setup-pnpm · setup-node</li><li>install workspace (frozen lockfile)</li><li>verify package structure</li></ul>
+        <p class="note">Packages are compiled transitively rather than in a lane of their own: every Worker's build builds its workspace dependencies first, so a broken contract turns the lane of every component that imports it red.</p>
+      </div>
+        <div class="lane-col">
+        <b>On merge to main</b>
+        <span class="prof">profile: quick-check</span>
+        <ul><li>the same lane, re-asserted on main</li></ul>
+        <p class="note">Shared packages have nothing to deploy — they are consumed by the components that do.</p>
+      </div>
+      </div>
+    </div>
+      <div class="lane">
+      <div class="lane-head">
+        <code>type: terraform</code>
+        <h3>Terraform data plane</h3>
+        <p>Every provisioned resource is a component with the same lane. Plans are visible on the pull request; only merges apply.</p>
+      </div>
+      <div class="lane-body">
+        <div class="lane-col">
+        <b>On every pull request</b>
+        <span class="prof">profile: plan-only</span>
+        <ul><li>setup terraform</li><li>broker provider credentials</li><li>resolve environment + context</li><li>fmt</li><li>init</li><li>select workspace</li><li>validate</li><li>plan</li></ul>
+        <p class="note">No lock is taken, so a plan can never block a concurrent apply.</p>
+      </div>
+        <div class="lane-col">
+        <b>On merge to main</b>
+        <span class="prof">profile: apply</span>
+        <ul><li>everything the pull-request lane ran</li><li>apply</li></ul>
+        
+      </div>
+      </div>
+    </div>
+      <div class="lane">
+      <div class="lane-head">
+        <code>type: db-migrate</code>
+        <h3>Database migrations</h3>
+        <p>Migrations are a component, not a deploy-script afterthought: what a merge will apply is reported on the pull request that proposes it.</p>
+      </div>
+      <div class="lane-body">
+        <div class="lane-col">
+        <b>On every pull request</b>
+        <span class="prof">profile: plan</span>
+        <ul><li>setup-pnpm · setup-node</li><li>install workspace</li><li>build</li><li>broker credentials</li><li>plan pending migrations</li></ul>
+        <p class="note">Authenticates and reports pending migrations without touching the database.</p>
+      </div>
+        <div class="lane-col">
+        <b>On merge to main</b>
+        <span class="prof">profile: apply</span>
+        <ul><li>everything the pull-request lane ran</li><li>apply pending migrations</li></ul>
+        
+      </div>
+      </div>
+    </div>
+      <div class="lane">
+      <div class="lane-head">
+        <code>type: cloudflare-worker-turbo</code>
+        <h3>Cloudflare Worker</h3>
+        <p>A bounded-context Worker built through Turborepo, verified offline on every pull request and deployed per environment on merge.</p>
+      </div>
+      <div class="lane-body">
+        <div class="lane-col">
+        <b>On every pull request</b>
+        <span class="prof">profile: verify</span>
+        <ul><li>setup-pnpm · setup-node</li><li>install workspace (frozen lockfile)</li><li>verify component structure</li><li>render bindings from the committed fixture</li><li>build</li><li>typecheck</li><li>wrangler deploy --dry-run</li></ul>
+        <p class="note">Runs with no cloud credentials and no state backend — a pull request cannot obtain them.</p>
+      </div>
+        <div class="lane-col">
+        <b>On merge to main</b>
+        <span class="prof">profile: deploy</span>
+        <ul><li>everything the pull-request lane ran</li><li>resolve binding IDs from the wiring manifest</li><li>re-render the live wrangler config</li><li>pre-deploy hook</li><li>migrate</li><li>deploy</li><li>hydrate runtime secrets (partial seed hard-fails)</li><li>smoke the deployed URL</li></ul>
+        <p class="note">Selected only when the trigger is a push to main, and gated on a clean git tree plus approval.</p>
+      </div>
+      </div>
+    </div>
+      <div class="lane">
+      <div class="lane-head">
+        <code>type: cloudflare-workers-assets-turbo</code>
+        <h3>Next.js console on Workers + Static Assets</h3>
+        <p>The console builds through OpenNext into a Worker entrypoint plus an assets directory, deployed together in one upload.</p>
+      </div>
+      <div class="lane-body">
+        <div class="lane-col">
+        <b>On every pull request</b>
+        <span class="prof">profile: verify</span>
+        <ul><li>setup-pnpm · setup-node</li><li>install workspace (frozen lockfile)</li><li>verify component structure</li><li>build</li><li>verify build output</li><li>wrangler deploy --dry-run</li></ul>
+        <p class="note">Offline: build output is verified structurally, then dry-run.</p>
+      </div>
+        <div class="lane-col">
+        <b>On merge to main</b>
+        <span class="prof">profile: deploy</span>
+        <ul><li>everything the pull-request lane ran</li><li>deploy Worker + assets</li><li>smoke the console and the edge /health endpoint</li></ul>
+        <p class="note">Push-to-main only. The smoke step re-probes until the edge serves the new version, so a green check means live.</p>
+      </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="sec" id="pipeline">
+    <div class="sec-head">
+      <div class="kicker">Merge checks &amp; deploy</div>
+      <h2>Every commit is planned, not scripted</h2>
+      <p>CI runs no raw package-manager, Wrangler or Terraform commands. It compiles the repository's declared intent into a plan scoped to what actually changed, and that plan becomes the job matrix — one named check per component in scope.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="kicker">Pull request</div>
+        <h3 style="margin: 10px 0 10px">On a pull request</h3>
+        <p>Each component in scope runs its composition's verify lane, with no remote state and no cloud credentials. Superseded runs on the same branch are cancelled, because each push re-plans from scratch.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Merge</div>
+        <h3 style="margin: 10px 0 10px">On merge to main</h3>
+        <p>The same plan runs with deploy profiles selected by trigger, coordinated through remote state so concurrent components take leases rather than collide. Each merge to main gets its own concurrency group: a superseded run would otherwise leave its components unconverged.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top: 14px">
+      <div class="card">
+        <code style="font-size: 12.5px; color: #909090">dev</code>
+        <h3 style="margin: 10px 0 8px; font-size: 16.5px">Verify only</h3>
+        <p>No provisioned data plane, by design. It exists so every lane can be dry-run per environment.</p>
+      </div>
+      <div class="card">
+        <code style="font-size: 12.5px; color: #909090">stage</code>
+        <h3 style="margin: 10px 0 8px; font-size: 16.5px">Live</h3>
+        <p>Full data plane. Every merge to main converges it first.</p>
+      </div>
+      <div class="card">
+        <code style="font-size: 12.5px; color: #909090">prod</code>
+        <h3 style="margin: 10px 0 8px; font-size: 16.5px">Live</h3>
+        <p>Full data plane, promoted behind stage in the same run.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="guardrails">
+    <div class="sec-head">
+      <div class="kicker">The guardrail baseline</div>
+      <h2>Load-bearing on day one.</h2>
+      <p>Present from the first commit, in every bounded context, and the pipeline is what stops it eroding.</p>
+    </div>
+    <div class="grid g3">
+      <div class="rail">
+      <div class="kicker">AUTHORIZATION</div>
+      <h3>One place decides who may do what</h3>
+      <p>Account, organization and project roles resolve through a single policy engine, exposed as an authorization API, an effective-permissions read, and role-assignment validation. The Worker, the SDK and the console link the same engine, so a permission cannot mean one thing in the API and another in the UI.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">AUDIT</div>
+      <h3>An audit trail that ages out on purpose</h3>
+      <p>Mutations land in the event stream with actor, subject and request id. Streams, groups and dead letters are first-class, and a scheduled retention sweep runs off-peak in batched, capped, idempotent deletes — so retention is a policy you set, not a table that grows until someone notices.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">SAFE RETRIES</div>
+      <h3>Idempotency at the edge, not per endpoint</h3>
+      <p>Every unsafe method carrying an Idempotency-Key is resolved against a durable replay store before the request reaches a context Worker; a hit replays the stored response without re-executing. A malformed key is rejected before the store is touched, and a store outage degrades to execute-once rather than returning a 5xx.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">ABUSE</div>
+      <h3>Rate limits with two independent buckets</h3>
+      <p>A token bucket per organization and a second per identity fingerprint, with anonymous traffic falling back to route family plus source IP so a single caller cannot dodge the limit by dropping its token. It fails open with a logged warning: a limiter outage must not become an outage.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">CONFIG</div>
+      <h3>Secrets, config and flags on one lattice</h3>
+      <p>The set of legal scopes is closed and ordered, so resolution is a short walk with a printable order instead of a search over every combination of pinned dimensions. Flag bucketing is deterministic and shared by the Worker, the SDK and the console — three approximations of a hash agree right up until a user reports flicker.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">CI POSTURE</div>
+      <h3>A pull request cannot reach production</h3>
+      <p>Verify lanes are offline by construction: bindings render from a committed fixture, the deploy is a dry run, and no state backend is contacted. The deploy profile is selectable only when the trigger is a push to main, and carries a clean-tree requirement and an approval gate. This is a property of the pipeline, not a convention reviewers uphold.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">DATABASE</div>
+      <h3>Migrations are reviewed before they run</h3>
+      <p>The migration component plans on the pull request — authenticating and reporting exactly what is pending — and applies only after merge. What will happen to the database is on the diff that proposes it.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">SECRETS</div>
+      <h3>Nothing credential-shaped is committed</h3>
+      <p>Worker configuration is rendered at deploy time from the wiring manifest, never checked in with real resource IDs. Runtime secrets hydrate after the deploy from escrow documents, and a partial seed fails the lane loudly instead of leaving a Worker half-configured.</p>
+    </div>
+    <div class="rail">
+      <div class="kicker">PROOF</div>
+      <h3>Green means answering, not uploaded</h3>
+      <p>Every deploy lane ends in a smoke step that probes the deployed URL and the edge health endpoint, retrying against propagation. A Worker upload returns before every edge serves the new version, so the check that matters is the one made afterwards.</p>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="cta">
+  <h2>Build Cirrus in your workspace.</h2>
+  <p class="lede" style="text-align: center; color: var(--quiet)">Connect Cloudflare, name a repository, and press one button.</p>
+  <div class="btns">
+    <a class="btn btn-p" href="https://app.orunbase.com/start?baseline=cirrus">Build this baseline</a>
+    <a class="btn btn-g" href="/baselines/">Back to the registry</a>
+  </div>
+</div></div>
+<div class="wrap"><div class="foot">
+  <div>© Orunbase — the agentic developer portal.</div>
+  <div class="foot-links">
+    <a href="/">Platform</a>
+    <a href="/baselines/">Baselines</a>
+    <a href="/startup-program">Startup Program</a>
+    <a href="https://docs.orunbase.com">Docs</a>
+    <a href="mailto:sales@orunbase.com">Talk to sales</a>
+  </div>
+</div></div>
+<script>
+/* The phone menu closes after a tap — a <details> cannot do that itself, and
+   a panel left open over the page it just navigated to reads as a bug. */
+(function () {
+  var d = document.querySelector('.m-nav');
+  if (!d) return;
+  d.addEventListener('click', function (e) {
+    if (e.target.closest('.m-nav-panel a')) d.removeAttribute('open');
+  });
+})();
+</script>
+</body>
+</html>
