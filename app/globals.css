@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Marketing surface (index, startup-program) — warm paper ground, ink text (default: light). */
+  --color-mkt-bg: #faf7ef;
+  --color-mkt-bg-alt: #f3efe3;
+  --color-mkt-bg-deep: #ece6d4;
+  --color-mkt-bg-footer: #efe8d6;
+  --color-mkt-fg: #1c1810;
+  --color-mkt-surface: #ffffff;
+  --color-mkt-surface-2: #f2eee1;
+  --color-mkt-border: #ddd3ba;
+  --color-mkt-border-soft: #e6dcc3;
+  --color-mkt-stone: #756c5a;
+  --color-mkt-quiet: #6c6350;
+  --color-mkt-body: #45392a;
+  --color-mkt-body-soft: #2f2818;
+  --color-mkt-accent: #a9822a;
+  --color-mkt-accent-dark: #8a6a1f;
+  --color-mkt-accent-deep: #b8862f;
+  --color-mkt-good: #2f7d51;
+  --color-mkt-danger: #b23b23;
+}
+
+/* ── Marketing surface font cascade ────────────────────────────────────── */
+.surface-marketing {
+  font-family: var(--font-work-sans), sans-serif;
+}
+.surface-marketing h1,
+.surface-marketing h2,
+.surface-marketing h3,
+.surface-marketing .font-display {
+  font-family: var(--font-work-sans), sans-serif;
+}
+.surface-marketing .font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes mkt-flow {
+  to {
+    stroke-dashoffset: -204;
+  }
+}
+
+@keyframes mkt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Marketing surface: dark theme override ────────────────────────────── */
+:root[data-theme="dark"] {
+  --color-mkt-bg: #141414;
+  --color-mkt-bg-alt: #181716;
+  --color-mkt-bg-deep: #0f0f0f;
+  --color-mkt-bg-footer: #0b0b0b;
+  --color-mkt-fg: #faf9f5;
+  --color-mkt-surface: #1b1a18;
+  --color-mkt-surface-2: #1a1917;
+  --color-mkt-border: #2c2a25;
+  --color-mkt-border-soft: #292722;
+  --color-mkt-stone: #8f887c;
+  --color-mkt-quiet: #a49d92;
+  --color-mkt-body: #cdc6b6;
+  --color-mkt-body-soft: #ded8ca;
+  --color-mkt-accent: #cfa83a;
+  --color-mkt-accent-dark: #dcbb6b;
+  --color-mkt-good: #7fd6a4;
+  --color-mkt-danger: #f08a72;
+}
